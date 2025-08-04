@@ -1,0 +1,10 @@
+from semantic_kernel import Kernel
+from semantic_kernel.planners import SequentialPlanner
+
+kernel = Kernel()
+kernel.add_text_completion_service("gpt-4", "gpt-deployment")
+planner = SequentialPlanner(kernel)
+
+goal = "Monitor Azure Web App CPU and scale up if needed"
+plan = planner.create_plan(goal)
+plan.execute()
